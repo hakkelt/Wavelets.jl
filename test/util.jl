@@ -137,6 +137,12 @@ end
     @test_throws EE maketree(n, 4, :foo)
 
 
+    @test Wavelets.Util._conv([1, 2, 3], [1, 1]) == [1, 3, 5, 3]
+    @test Wavelets.Util._conv([1.0], [2.0, 3.0]) == [2.0, 3.0]
+    u, v = randn(37), randn(9)
+    w = u[2:30]
+    @test Wavelets.Util._conv(view(u, 2:30), v) ≈ [sum(w[i - k + 1] * v[k] for k in 1:9 if 1 <= i - k + 1 <= 29) for i in 1:37]
+
     makewavelet(wavelet(WT.db2, WT.Filter))
     for tf in ("Blocks", "HeaviSine")
         testfunction(8, tf)
