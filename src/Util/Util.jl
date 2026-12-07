@@ -1,7 +1,6 @@
 module Util
 
 using LinearAlgebra: rmul!, norm
-using DSP: conv
 
 
 

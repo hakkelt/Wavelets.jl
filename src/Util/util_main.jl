@@ -343,6 +343,21 @@ function maketree(n::Int, L::Int, s::Symbol=:full)
     return b
 end
 
+# Full linear convolution, `length(u) + length(v) - 1` samples. Direct summation: the
+# filters convolved here have at most a few dozen taps, which is below the length where an
+# FFT-based convolution pays off.
+function _conv(u::AbstractVector, v::AbstractVector)
+    T = promote_type(eltype(u), eltype(v))
+    y = zeros(T, length(u) + length(v) - 1)
+    ou = firstindex(u) - 1
+    for (k, vk) in zip(0:(length(v) - 1), v)
+        for i in eachindex(u)
+            y[i - ou + k] += u[i] * vk
+        end
+    end
+    return y
+end
+
 @doc """
     makewavelet(h::AbstractVector, N::Integer=8)
 return scaling and wavelet functions and location vector, made from filter h
@@ -357,8 +372,8 @@ function makewavelet(h::AbstractVector, N::Integer=8)
     psi = mirror(reverse(h))
 
     for i=1:N
-        phi = conv(upsample(phi), h)
-        psi = conv(upsample(psi), h)
+        phi = _conv(upsample(phi), h)
+        psi = _conv(upsample(psi), h)
     end
     phi = phi[1:end-2^(N)+1]
     psi = psi[1:end-2^(N)+1]
