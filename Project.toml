@@ -7,7 +7,6 @@ author = ["Gudmundur Adalsteinsson and contributors"]
 projects = ["test", "benchmark"]
 
 [deps]
-DSP = "717857b8-e6f2-59f4-9121-6e50c889abd2"
 LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
 Reexport = "189a3867-3050-52da-a836-e630ba90ab69"
 SpecialFunctions = "276daf66-3868-5448-9aa4-cd146d93841b"
@@ -21,7 +20,6 @@ KernelAbstractions = "63c18a36-062a-441e-b654-da1e3ab1ce7c"
 WaveletsGPUExt = ["GPUArrays", "KernelAbstractions"]
 
 [compat]
-DSP = "0.5.1, 0.6, 0.7, 0.8"
 GPUArrays = "10.3, 11, 12.0"
 KernelAbstractions = "0.9, 0.10"
 LinearAlgebra = "1"
